@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-olive: #141914;
+    --color-moss: #1e251e;
+    --color-terracotta: #d88c5a;
+    --color-sage: #c8d1be;
+    --color-ivory: #faf6f0;
+    --color-taupe: #b8c0b0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-olive);
+    color: var(--color-taupe);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ivory);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-terracotta);
+    color: var(--color-olive);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .animate-drift,
+    .animate-drift-slow,
+    .motion-safe-only {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-[#C8D1BE]/15 bg-[#1E251E]/55 shadow-[0_8px_32px_rgba(20,25,20,0.55)] backdrop-blur-xl;
+  }
+
+  .glass-nav {
+    @apply border-b border-[#C8D1BE]/10 bg-[#141914]/75 backdrop-blur-lg;
+  }
+
+  .eyebrow {
+    @apply font-script text-2xl leading-none text-[#D88C5A] sm:text-3xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#D88C5A] px-6 py-3 text-sm font-semibold text-[#141914] transition duration-300 hover:bg-[#e29a6b] hover:shadow-[0_12px_35px_rgba(216,140,90,0.28)] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#C8D1BE]/25 bg-[#1E251E]/55 px-6 py-3 text-sm font-semibold text-[#FAF6F0] backdrop-blur-xl transition duration-300 hover:border-[#D88C5A]/50 hover:text-[#D88C5A] active:scale-[0.98];
+  }
+
+  .tag-pill {
+    @apply inline-flex items-center rounded-full border border-[#C8D1BE]/20 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#C8D1BE];
+  }
+
+  .tag-pill-eggless {
+    @apply border-[#D88C5A]/40 text-[#D88C5A];
+  }
+
+  .section-shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .prose-link {
+    @apply text-[#D88C5A] underline decoration-[#D88C5A]/40 underline-offset-4 transition hover:decoration-[#D88C5A];
+  }
+}
