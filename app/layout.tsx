@@ -7,6 +7,7 @@ import { MobileActionBar } from "@/components/MobileActionBar";
 import { AmbientMesh } from "@/components/AmbientMesh";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@/components/Analytics";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { cafeSchema, organizationSchema } from "@/lib/schema";
 import { baseUrl, site } from "@/lib/site";
 import { ogImage } from "@/lib/images";
@@ -110,6 +111,7 @@ export default function RootLayout({
         <JsonLd data={cafeSchema} id="cafe-schema" />
         <JsonLd data={organizationSchema} id="organization-schema" />
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
