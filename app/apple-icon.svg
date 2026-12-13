@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
-  <rect width="180" height="180" fill="#141914"/>
-  <circle cx="90" cy="90" r="66" fill="none" stroke="#C8D1BE" stroke-opacity="0.25" stroke-width="2"/>
-  <text x="90" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="600" fill="#D88C5A" text-anchor="middle">BTH</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Brew The Heaven">
+  <rect width="180" height="180" fill="#211613"/>
+  <circle cx="90" cy="90" r="74" fill="none" stroke="#C5A46D" stroke-width="2"/>
+  <text x="90" y="112" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="600" fill="#C5A46D">B</text>
 </svg>

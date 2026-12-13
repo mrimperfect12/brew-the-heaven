@@ -3,24 +3,37 @@ import { baseUrl, bookingWhatsApp, navLinks, site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-[#C8D1BE]/10 bg-[#141914]/70">
-      <div className="section-shell grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="relative mt-28 overflow-hidden bg-espresso text-ivory/70">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(197,164,109,0.18),transparent_55%),radial-gradient(ellipse_at_85%_100%,rgba(100,31,50,0.4),transparent_55%)]"
+      />
+      <div className="section-shell relative grid gap-12 py-20 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <p className="eyebrow">Crafted Daily</p>
-          <h2 className="mt-3 font-serif text-3xl tracking-editorial">
-            Brew The Heaven
-          </h2>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#B8C0B0]">
-            A specialty cafe in Ashiyana, Lucknow. Locally roasted coffee,
-            all-day breakfast, Indo-Chinese plates and eggless bakes, served
-            from a quiet garden near Khazana Market Chauraha.
+          <div className="flex items-center gap-3">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/60 font-serif text-lg font-semibold text-gold">
+              BTH
+            </span>
+            <div>
+              <p className="font-serif text-[1.6rem] leading-none text-ivory">
+                Brew The Heaven
+              </p>
+              <p className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.3em] text-ivory/50">
+                Cafe &amp; Kitchen · Ashiyana
+              </p>
+            </div>
+          </div>
+          <p className="mt-6 max-w-sm text-sm leading-relaxed text-ivory/60">
+            A garden cafe and all-day kitchen near Khazana Market Chauraha.
+            Locally roasted coffee, North Indian plates, wok-fired Indo-Chinese
+            and eggless bakes, served from eleven to eleven.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             <a
               href={site.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary px-4 py-2 text-xs"
+              className="btn-ghost-light px-5 py-2.5 text-[10px]"
             >
               Instagram
             </a>
@@ -28,7 +41,7 @@ export function SiteFooter() {
               href={bookingWhatsApp}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary px-4 py-2 text-xs"
+              className="inline-flex items-center justify-center rounded-full bg-gold px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-espresso transition duration-500 hover:bg-ivory"
             >
               WhatsApp Us
             </a>
@@ -36,54 +49,66 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="font-serif text-xl tracking-editorial">Visit</h2>
-          <address className="mt-4 not-italic text-sm leading-relaxed text-[#B8C0B0]">
+          <h2 className="font-serif text-xl text-ivory">Visit</h2>
+          <address className="mt-5 not-italic text-sm leading-relaxed text-ivory/60">
             {site.addressLines.map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
             ))}
           </address>
-          <a href={site.phoneHref} className="mt-4 block text-sm text-[#FAF6F0] transition hover:text-[#D88C5A]">
+          <a
+            href={site.phoneHref}
+            className="mt-5 block text-sm text-ivory transition hover:text-gold"
+          >
             {site.phoneDisplay}
           </a>
-          <p className="mt-1 text-sm text-[#B8C0B0]">{site.hours.label}</p>
+          <p className="mt-2 text-sm text-ivory/50">{site.hours.label}</p>
           <a
             href={site.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="prose-link mt-3 inline-block text-sm"
+            className="mt-4 inline-block text-sm text-gold underline decoration-gold/40 underline-offset-4 transition hover:decoration-gold"
           >
             Get directions
           </a>
         </div>
 
         <div>
-          <h2 className="font-serif text-xl tracking-editorial">Explore</h2>
-          <ul className="mt-4 space-y-2">
+          <h2 className="font-serif text-xl text-ivory">Explore</h2>
+          <ul className="mt-5 space-y-3">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-[#B8C0B0] transition hover:text-[#D88C5A]"
+                  className="text-sm text-ivory/60 transition hover:text-gold"
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href={site.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-ivory/60 transition hover:text-gold"
+              >
+                Google Maps listing
+              </a>
+            </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-[#C8D1BE]/10">
-        <div className="section-shell flex flex-col gap-3 py-6 text-xs text-[#B8C0B0]/80 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative border-t border-white/10">
+        <div className="section-shell flex flex-col gap-3 py-6 text-[11px] text-ivory/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} Brew The Heaven, Ashiyana, Lucknow.
-            All rights reserved.
+            © {new Date().getFullYear()} Brew The Heaven, Ashiyana, Lucknow. All
+            rights reserved.
           </p>
-          <p className="text-[#B8C0B0]/70">
-            Best cafe in Ashiyana Lucknow · Specialty coffee · Artisanal bakery
-            and cafe
+          <p>
+            Best cafe in Ashiyana · Specialty coffee · North Indian kitchen
           </p>
         </div>
       </div>

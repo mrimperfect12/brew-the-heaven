@@ -4,10 +4,10 @@ export const baseUrl =
 export const site = {
   name: "Brew The Heaven",
   alternateName: "Brew the heaven",
-  category: "Specialty Cafe",
-  tagline: "Artisanal Coffee & Cozy Hangout Cafe in Ashiyana, Lucknow",
+  category: "Restaurant",
+  tagline: "Garden Cafe & All-Day Kitchen in Ashiyana, Lucknow",
   shortDescription:
-    "Brew The Heaven is a specialty cafe in Ashiyana, Lucknow serving artisanal coffee, all-day breakfast, Indo-Chinese bites and eggless desserts from 11 AM to 11 PM daily.",
+    "Brew The Heaven is an all-day restaurant and garden cafe in Ashiyana, Lucknow serving specialty coffee, North Indian and Indo-Chinese plates, all-day breakfast and eggless desserts from 11 AM to 11 PM daily.",
   phoneDisplay: "+91 87557 00409",
   phoneHref: "tel:+918755700409",
   phoneSchema: "+91-87557-00409",
@@ -16,6 +16,8 @@ export const site = {
   instagramHandle: "@brewtheheaven_bth",
   mapsUrl:
     "https://maps.google.com/?q=Brew+The+Heaven+263+A+1+LDA+Colony+Sector+L+Ashiyana+Lucknow+226012",
+  googleReviewsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Brew+The+Heaven+LDA+Colony+Sector+L+Ashiyana+Lucknow",
   mapEmbedUrl:
     "https://www.google.com/maps?q=Brew+The+Heaven+263+Plot+1A+LDA+Colony+Sector+L+Ashiyana+Lucknow+226012&output=embed",
   address: {
@@ -42,14 +44,27 @@ export const site = {
   },
   rating: { value: "4.6", count: 401 },
   priceRange: "₹₹",
-  cuisines: ["Specialty Coffee", "Continental", "Indo-Chinese", "Pizza", "Desserts"],
+  cuisines: [
+    "North Indian",
+    "Specialty Coffee",
+    "Continental",
+    "Indo-Chinese",
+    "Pizza",
+    "Desserts",
+  ],
   keywords: [
-    "Best Cafe in Ashiyana Lucknow",
+    "Best restaurant in Ashiyana Lucknow",
+    "Best food in Ashiyana Lucknow",
+    "Best dining place in Ashiyana Lucknow",
+    "Family restaurant in Ashiyana Lucknow",
+    "Best vegetarian restaurant in Ashiyana Lucknow",
+    "Best North Indian restaurant in Ashiyana Lucknow",
+    "Best paneer tikka in Ashiyana Lucknow",
+    "Best chilli paneer near Khazana Market",
+    "Restaurant near Khazana Market Chauraha",
+    "Cafe near Bhootnath Market Lucknow",
     "Brew The Heaven Lucknow",
     "Brew The Heaven Ashiyana",
-    "Specialty Coffee in Ashiyana Lucknow",
-    "Best Hangout Cafe near Khazana Market Lucknow",
-    "Artisanal Bakery and Cafe Lucknow",
   ],
 };
 

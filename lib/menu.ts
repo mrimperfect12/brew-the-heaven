@@ -16,8 +16,47 @@ export type MenuCategory = {
   items: MenuItem[];
 };
 
+/**
+ * PLACEHOLDER: menu prices are not verified. Replace the "₹ —" values with
+ * live prices before launch, and keep lib/menu.ts as the only source.
+ */
 export const menuNote =
-  "Menu prices are placeholders for this launch build. Update them with live rates, or call +91 87557 00409 for today’s price.";
+  "Prices are being finalised for this launch build. Call +91 87557 00409 for today's rates, or check the counter menu in the cafe.";
+
+export const signatureDishes = [
+  {
+    name: "Chilli Paneer",
+    detail:
+      "Paneer, capsicum and onion tossed on a high flame in a soy-chilli glaze. The plate our regulars order with a second round of coffee.",
+    price: "₹ —",
+    imageKey: "chilliPaneer",
+    category: "Indo-Chinese",
+  },
+  {
+    name: "Eggless Belgian Brownie",
+    detail:
+      "A fudge-centre brownie served warm, with vanilla ice cream and a dust of cocoa. The bake counter's most ordered plate.",
+    price: "₹ —",
+    imageKey: "brownie",
+    category: "Dessert",
+  },
+  {
+    name: "House Cappuccino",
+    detail:
+      "House blend pulled on double, steamed milk and micro-foam with a cocoa finish. Ground to order, every cup.",
+    price: "₹ —",
+    imageKey: "latte",
+    category: "Specialty Coffee",
+  },
+  {
+    name: "Paneer Tikka Sandwich",
+    detail:
+      "Tandoori paneer with mint chutney, onion and house bread. A full plate from the all-day breakfast section.",
+    price: "₹ —",
+    imageKey: "paneerTikka",
+    category: "All-Day Breakfast",
+  },
+] as const;
 
 export const menuCategories: MenuCategory[] = [
   {
@@ -158,6 +197,7 @@ export const menuCategories: MenuCategory[] = [
         description: "Thick sourdough toast with a herb cheese melt and cracked pepper.",
         price: "₹ —",
         tags: ["Veg", "Eggless"],
+        highlight: true,
       },
       {
         name: "Avocado & Tomato Bruschetta",
@@ -277,28 +317,5 @@ export const menuCategories: MenuCategory[] = [
         tags: ["Veg", "Eggless"],
       },
     ],
-  },
-];
-
-export const signatureHighlights = [
-  {
-    name: "House Cappuccino",
-    detail: "House blend, micro-foam, cocoa dust",
-    category: "Specialty Coffee",
-  },
-  {
-    name: "BTH Special Cold Coffee",
-    detail: "Blended thick with ice cream",
-    category: "Signature",
-  },
-  {
-    name: "Chilli Paneer",
-    detail: "Wok-fired, soy-chilli glaze",
-    category: "Indo-Chinese",
-  },
-  {
-    name: "Eggless Belgian Brownie",
-    detail: "Warm, fudge centre, vanilla scoop",
-    category: "Dessert",
   },
 ];

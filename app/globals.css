@@ -2,14 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes scrollcue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
 @layer base {
   :root {
-    --color-olive: #141914;
-    --color-moss: #1e251e;
-    --color-terracotta: #d88c5a;
-    --color-sage: #c8d1be;
-    --color-ivory: #faf6f0;
-    --color-taupe: #b8c0b0;
+    --color-espresso: #211613;
+    --color-burgundy: #641f32;
+    --color-gold: #c5a46d;
+    --color-ivory: #f5efe5;
+    --color-sage: #66735b;
+    --color-ink: #3a2e27;
+    --color-muted: #6e6055;
   }
 
   html {
@@ -18,8 +37,8 @@
   }
 
   body {
-    background-color: var(--color-olive);
-    color: var(--color-taupe);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
     font-family: var(--font-sans), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -27,9 +46,12 @@
 
   h1,
   h2,
-  h3 {
-    color: var(--color-ivory);
-    letter-spacing: -0.02em;
+  h3,
+  h4 {
+    color: var(--color-espresso);
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
@@ -38,12 +60,12 @@
   }
 
   ::selection {
-    background-color: var(--color-terracotta);
-    color: var(--color-olive);
+    background-color: var(--color-burgundy);
+    color: var(--color-ivory);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-terracotta);
+    outline: 2px solid var(--color-burgundy);
     outline-offset: 3px;
   }
 
@@ -54,47 +76,114 @@
 
     .animate-drift,
     .animate-drift-slow,
-    .motion-safe-only {
+    .animate-shimmer,
+    .marquee-track {
       animation: none !important;
-      transition: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
     }
   }
 }
 
 @layer components {
   .glass-card {
-    @apply rounded-2xl border border-[#C8D1BE]/15 bg-[#1E251E]/55 shadow-[0_8px_32px_rgba(20,25,20,0.55)] backdrop-blur-xl;
+    @apply rounded-[1.75rem] border border-white/70 bg-white/45 shadow-glass backdrop-blur-xl;
+  }
+
+  .glass-card-dark {
+    @apply rounded-[1.75rem] border border-white/10 bg-white/[0.07] text-ivory/85 shadow-glass backdrop-blur-xl;
   }
 
   .glass-nav {
-    @apply border-b border-[#C8D1BE]/10 bg-[#141914]/75 backdrop-blur-lg;
+    @apply border-b border-espresso/10 bg-ivory/75 backdrop-blur-xl;
   }
 
   .eyebrow {
-    @apply font-script text-2xl leading-none text-[#D88C5A] sm:text-3xl;
+    @apply inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.32em] text-burgundy;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-gold;
+  }
+
+  .eyebrow-dark {
+    @apply text-gold;
+  }
+
+  .eyebrow-dark::before {
+    @apply bg-gold/80;
+  }
+
+  .display-italic {
+    @apply font-serif italic text-burgundy;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#D88C5A] px-6 py-3 text-sm font-semibold text-[#141914] transition duration-300 hover:bg-[#e29a6b] hover:shadow-[0_12px_35px_rgba(216,140,90,0.28)] active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-burgundy px-7 py-3.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory transition duration-500 hover:bg-espresso hover:shadow-lift active:scale-[0.985];
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#C8D1BE]/25 bg-[#1E251E]/55 px-6 py-3 text-sm font-semibold text-[#FAF6F0] backdrop-blur-xl transition duration-300 hover:border-[#D88C5A]/50 hover:text-[#D88C5A] active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/70 bg-white/40 px-7 py-3.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-espresso backdrop-blur-md transition duration-500 hover:border-burgundy/50 hover:bg-white/70 hover:text-burgundy active:scale-[0.985];
+  }
+
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ivory/35 bg-white/5 px-7 py-3.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory backdrop-blur-md transition duration-500 hover:border-gold hover:text-gold active:scale-[0.985];
   }
 
   .tag-pill {
-    @apply inline-flex items-center rounded-full border border-[#C8D1BE]/20 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#C8D1BE];
+    @apply inline-flex items-center gap-1.5 rounded-full border border-sage/25 bg-white/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-sage;
   }
 
   .tag-pill-eggless {
-    @apply border-[#D88C5A]/40 text-[#D88C5A];
+    @apply border-gold/60 bg-gold/10 text-burgundy;
   }
 
   .section-shell {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[78rem] px-5 sm:px-8 lg:px-10;
   }
 
   .prose-link {
-    @apply text-[#D88C5A] underline decoration-[#D88C5A]/40 underline-offset-4 transition hover:decoration-[#D88C5A];
+    @apply text-burgundy underline decoration-gold/70 underline-offset-4 transition hover:decoration-burgundy;
+  }
+
+  .field {
+    @apply min-h-[48px] w-full rounded-xl border border-espresso/15 bg-white/70 px-4 py-3 text-sm text-espresso placeholder:text-muted/50 transition focus:border-burgundy/50 focus:bg-white focus:outline-none;
+  }
+
+  .gold-rule {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-gold/60 to-transparent;
+  }
+
+  .muted-copy {
+    @apply text-[15px] leading-relaxed text-muted;
+  }
+
+  .marquee-track {
+    animation: marquee 70s linear infinite;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .nav-link {
+    @apply relative inline-flex py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-espresso/70 transition-colors duration-300 hover:text-burgundy;
+  }
+
+  .nav-link::after {
+    content: "";
+    @apply absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-gold transition-transform duration-500;
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    @apply scale-x-100;
   }
 }

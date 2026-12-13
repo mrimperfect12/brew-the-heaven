@@ -1,31 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Pinyon_Script, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { AmbientMesh } from "@/components/AmbientMesh";
 import { JsonLd } from "@/components/JsonLd";
-import { cafeSchema } from "@/lib/schema";
+import { Analytics } from "@/components/Analytics";
+import { cafeSchema, organizationSchema } from "@/lib/schema";
 import { baseUrl, site } from "@/lib/site";
 import { ogImage } from "@/lib/images";
 
-const bodoni = Bodoni_Moda({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
 });
 
-const pinyon = Pinyon_Script({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-script",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -33,11 +29,11 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "Best Cafe in Ashiyana Lucknow | Brew The Heaven",
+    default: "Best Restaurant in Ashiyana, Lucknow | Brew The Heaven",
     template: "%s",
   },
   description:
-    "Brew The Heaven is a specialty cafe in Ashiyana, Lucknow serving artisanal coffee, all-day breakfast and eggless desserts. Open daily 11 AM to 11 PM. Book a table today.",
+    "Brew The Heaven is an all-day cafe and kitchen in Ashiyana, Lucknow serving specialty coffee, North Indian and Indo-Chinese plates and eggless desserts. Open daily 11 AM to 11 PM. Call +91 87557 00409 to reserve.",
   applicationName: site.name,
   generator: "Next.js",
   keywords: site.keywords,
@@ -45,23 +41,23 @@ export const metadata: Metadata = {
   creator: site.name,
   publisher: site.name,
   alternates: { canonical: "/" },
-  category: "Cafe",
+  category: "Restaurant",
   formatDetection: { telephone: true, address: true, email: true },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: baseUrl,
     siteName: site.name,
-    title: "Best Cafe in Ashiyana Lucknow | Brew The Heaven",
+    title: "Best Restaurant in Ashiyana, Lucknow | Brew The Heaven",
     description:
-      "Artisanal coffee, all-day breakfast and a quiet garden in Ashiyana, Lucknow. Open daily 11 AM to 11 PM near Khazana Market Chauraha.",
+      "Specialty coffee, North Indian plates, Indo-Chinese wok dishes and eggless bakes in a garden cafe near Khazana Market, Ashiyana. Open daily 11 AM to 11 PM.",
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Cafe in Ashiyana Lucknow | Brew The Heaven",
+    title: "Best Restaurant in Ashiyana, Lucknow | Brew The Heaven",
     description:
-      "Specialty coffee, eggless desserts and a cozy garden cafe in Ashiyana, Lucknow. Open daily 11 AM to 11 PM.",
+      "An all-day cafe and kitchen in Ashiyana, Lucknow. Specialty coffee, North Indian plates and eggless desserts. Open daily 11 AM to 11 PM.",
     images: [ogImage.url],
   },
   robots: {
@@ -79,11 +75,14 @@ export const metadata: Metadata = {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export const viewport: Viewport = {
-  themeColor: "#141914",
-  colorScheme: "dark",
+  themeColor: "#F5EFE5",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -92,12 +91,15 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${bodoni.variable} ${pinyon.variable} ${jakarta.variable}`}>
-      <body className="min-h-screen bg-olive pb-24 text-taupe antialiased md:pb-0">
+    <html
+      lang="en-IN"
+      className={`${cormorant.variable} ${manrope.variable}`}
+    >
+      <body className="min-h-screen bg-ivory pb-[4.5rem] text-ink antialiased md:pb-0">
         <AmbientMesh />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#D88C5A] focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#141914]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-burgundy focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-ivory"
         >
           Skip to main content
         </a>
@@ -106,6 +108,8 @@ export default function RootLayout({
         <SiteFooter />
         <MobileActionBar />
         <JsonLd data={cafeSchema} id="cafe-schema" />
+        <JsonLd data={organizationSchema} id="organization-schema" />
+        <Analytics />
       </body>
     </html>
   );

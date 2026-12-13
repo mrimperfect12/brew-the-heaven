@@ -28,7 +28,7 @@ const actions = [
     ),
   },
   {
-    label: "Book / WhatsApp",
+    label: "Book a Table",
     href: bookingWhatsApp,
     external: true,
     icon: (
@@ -46,7 +46,7 @@ export function MobileActionBar() {
   return (
     <nav
       aria-label="Quick actions"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-[#C8D1BE]/10 bg-[#141914]/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg md:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-espresso/10 bg-ivory/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
     >
       <ul className="grid grid-cols-3">
         {actions.map((action) => {
@@ -58,31 +58,34 @@ export function MobileActionBar() {
                 viewBox="0 0 24 24"
                 fill="none"
                 aria-hidden="true"
-                className="text-[#D88C5A]"
+                className="text-burgundy"
               >
                 {action.icon}
               </svg>
-              <span className="text-[11px] font-medium tracking-wide text-[#FAF6F0]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-espresso">
                 {action.label}
               </span>
             </>
           );
 
           return (
-            <li key={action.label} className="border-r border-[#C8D1BE]/10 last:border-r-0">
+            <li
+              key={action.label}
+              className="border-r border-espresso/10 last:border-r-0"
+            >
               {action.external ? (
                 <a
                   href={action.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[56px] flex-col items-center justify-center gap-1 transition active:scale-[0.98] active:bg-[#1E251E]/60"
+                  className="flex min-h-[58px] flex-col items-center justify-center gap-1.5 transition active:scale-[0.98] active:bg-white/60"
                 >
                   {content}
                 </a>
               ) : (
                 <Link
                   href={action.href}
-                  className="flex min-h-[56px] flex-col items-center justify-center gap-1 transition active:scale-[0.98] active:bg-[#1E251E]/60"
+                  className="flex min-h-[58px] flex-col items-center justify-center gap-1.5 transition active:scale-[0.98] active:bg-white/60"
                 >
                   {content}
                 </Link>

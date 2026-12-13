@@ -6,6 +6,11 @@ export type Photo = {
   caption: string;
 };
 
+/**
+ * Interior photography is the cafe's own. The four dish photographs
+ * (paneer tikka, chilli paneer, brownie, breakfast toast) are placeholders
+ * for the launch build and should be replaced with the cafe's own plates.
+ */
 export const photos = {
   interior: {
     src: "/images/brew-the-heaven-interior-asiyana-lucknow.webp",
@@ -49,14 +54,46 @@ export const photos = {
     alt: "Boat-shaped bookshelf and chalkboard coffee menu in the library corner of Brew The Heaven, Lucknow",
     caption: "The reading corner",
   },
+  paneerTikka: {
+    src: "/images/paneer-tikka-platter-brew-the-heaven-lucknow.webp",
+    width: 1184,
+    height: 880,
+    alt: "Tandoori paneer tikka skewers with capsicum, onion, mint chutney and lemon on a dark platter",
+    caption: "Paneer from the tandoor",
+  },
+  chilliPaneer: {
+    src: "/images/chilli-paneer-wok-brew-the-heaven-lucknow.webp",
+    width: 1184,
+    height: 880,
+    alt: "Chilli paneer with capsicum, onion and sesame in a soy-chilli glaze, served in a black bowl",
+    caption: "Chilli paneer, wok-fired",
+  },
+  brownie: {
+    src: "/images/eggless-belgian-brownie-brew-the-heaven.webp",
+    width: 1184,
+    height: 880,
+    alt: "Warm eggless Belgian chocolate brownie with a fudge centre and a scoop of vanilla ice cream",
+    caption: "Eggless Belgian brownie",
+  },
+  breakfast: {
+    src: "/images/all-day-breakfast-toast-brew-the-heaven.webp",
+    width: 1184,
+    height: 880,
+    alt: "Sourdough toast with a herb cheese melt, grilled tomato and avocado on a cream ceramic plate",
+    caption: "All-day breakfast",
+  },
 } satisfies Record<string, Photo>;
 
 export const galleryPhotos: Photo[] = [
   photos.interior,
   photos.latte,
+  photos.paneerTikka,
   photos.garden,
+  photos.brownie,
   photos.ceiling,
+  photos.chilliPaneer,
   photos.chaiGate,
+  photos.breakfast,
   photos.library,
 ];
 

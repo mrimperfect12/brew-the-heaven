@@ -8,37 +8,60 @@ import { bookingWhatsApp, navLinks, site } from "@/lib/site";
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="glass-nav">
+      <div
+        className={`glass-nav transition-[box-shadow,background-color] duration-500 ${
+          scrolled ? "bg-ivory/90 shadow-[0_18px_40px_-32px_rgba(33,22,19,0.6)]" : ""
+        }`}
+      >
         <nav
           aria-label="Primary"
-          className="section-shell flex h-16 items-center justify-between gap-4 md:h-20"
+          className={`section-shell flex items-center justify-between gap-4 transition-all duration-500 ${
+            scrolled ? "h-[4.25rem] md:h-[4.75rem]" : "h-[4.75rem] md:h-[5.5rem]"
+          }`}
         >
           <Link
             href="/"
-            aria-label="Brew The Heaven home, cafe in Ashiyana Lucknow"
+            aria-label="Brew The Heaven home, cafe and kitchen in Ashiyana, Lucknow"
             className="group flex items-center gap-3"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C8D1BE]/25 bg-[#1E251E]/70 font-serif text-lg font-semibold text-[#D88C5A] transition group-hover:border-[#D88C5A]/60">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/70 bg-espresso font-serif text-base font-semibold text-gold transition duration-500 group-hover:bg-burgundy">
               BTH
             </span>
             <span className="leading-tight">
-              <span className="block font-serif text-lg tracking-editorial text-[#FAF6F0] sm:text-xl">
+              <span className="block font-serif text-[1.35rem] tracking-editorial text-espresso sm:text-[1.5rem]">
                 Brew The Heaven
               </span>
-              <span className="hidden text-[10px] uppercase tracking-[0.28em] text-[#B8C0B0] sm:block">
-                Ashiyana, Lucknow
+              <span className="block text-[9px] font-semibold uppercase tracking-[0.3em] text-sage">
+                Cafe &amp; Kitchen · Lucknow
               </span>
             </span>
           </Link>
 
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-9 lg:flex">
             {navLinks.map((link) => {
               const active =
                 link.href === "/"
@@ -49,28 +72,35 @@ export function SiteHeader() {
                   <Link
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`text-sm font-medium transition-colors duration-300 hover:text-[#D88C5A] ${
-                      active
-                        ? "text-[#D88C5A] underline decoration-[#D88C5A]/50 underline-offset-8"
-                        : "text-[#FAF6F0]/85"
+                    className={`relative text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors duration-300 hover:text-burgundy ${
+                      active ? "text-burgundy" : "text-espresso/75"
                     }`}
                   >
                     {link.label}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -bottom-2 left-0 h-px w-full origin-left bg-gold transition-transform duration-500 ${
+                        active ? "scale-x-100" : "scale-x-0"
+                      }`}
+                    />
                   </Link>
                 </li>
               );
             })}
           </ul>
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-5 lg:flex">
             <a
               href={site.phoneHref}
-              className="text-sm font-medium text-[#C8D1BE] transition hover:text-[#D88C5A]"
+              className="text-[12px] font-medium tracking-wide text-espresso/70 transition hover:text-burgundy"
             >
               {site.phoneDisplay}
             </a>
-            <Link href="/contact" className="btn-primary px-5 py-2.5">
-              Book a Table
+            <Link
+              href="/contact"
+              className="btn-primary px-6 py-3 text-[11px] tracking-[0.18em]"
+            >
+              Reserve
             </Link>
           </div>
 
@@ -80,9 +110,8 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-navigation"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C8D1BE]/20 text-[#FAF6F0] transition active:scale-[0.98] md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-espresso/15 bg-white/50 text-espresso backdrop-blur-md transition active:scale-[0.98] lg:hidden"
           >
-            <span className="sr-only">Menu</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               {open ? (
                 <path
@@ -105,8 +134,8 @@ export function SiteHeader() {
 
         <div
           id="mobile-navigation"
-          className={`overflow-hidden border-t border-[#C8D1BE]/10 bg-[#141914]/95 transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
-            open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          className={`overflow-hidden border-t border-espresso/10 bg-ivory/95 transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+            open ? "max-h-[28rem] opacity-100" : "max-h-0 opacity-0"
           }`}
         >
           <ul className="section-shell flex flex-col gap-1 py-4">
@@ -114,21 +143,29 @@ export function SiteHeader() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="flex min-h-[44px] items-center justify-between rounded-xl px-3 text-base text-[#FAF6F0] transition hover:bg-[#1E251E]/70 hover:text-[#D88C5A]"
+                  className="flex min-h-[48px] items-center justify-between border-b border-espresso/[0.06] px-1 font-serif text-2xl text-espresso transition hover:text-burgundy"
                 >
                   {link.label}
-                  <span aria-hidden="true" className="text-[#C8D1BE]/50">
+                  <span aria-hidden="true" className="text-sm text-gold">
                     →
                   </span>
                 </Link>
               </li>
             ))}
-            <li className="mt-2 flex gap-3 px-1 pb-2">
-              <a href={bookingWhatsApp} className="btn-primary flex-1" rel="noopener" target="_blank">
-                WhatsApp
-              </a>
-              <a href={site.phoneHref} className="btn-secondary flex-1">
+            <li className="mt-3 flex gap-3 pb-4">
+              <a
+                href={site.phoneHref}
+                className="btn-secondary flex-1 px-5 text-[10px]"
+              >
                 Call
+              </a>
+              <a
+                href={bookingWhatsApp}
+                className="btn-primary flex-1 px-5 text-[10px]"
+                rel="noopener"
+                target="_blank"
+              >
+                WhatsApp
               </a>
             </li>
           </ul>

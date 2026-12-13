@@ -38,3 +38,6 @@ yarn-error.log*
 
 # cloud attachment staging
 .cloud-attachments
+
+# local tooling
+.freebuff/

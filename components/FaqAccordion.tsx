@@ -7,16 +7,11 @@ export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="mt-10 space-y-3">
+    <div className="mt-12 divide-y divide-espresso/10 border-y border-espresso/10">
       {faqs.map((faq, index) => {
         const isOpen = openIndex === index;
         return (
-          <div
-            key={faq.question}
-            className={`glass-card overflow-hidden transition duration-500 ${
-              isOpen ? "border-[#D88C5A]/40" : "hover:border-[#D88C5A]/30"
-            }`}
-          >
+          <div key={faq.question}>
             <h3>
               <button
                 type="button"
@@ -24,13 +19,15 @@ export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
                 aria-expanded={isOpen}
                 aria-controls={`faq-panel-${index}`}
                 id={`faq-button-${index}`}
-                className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-medium text-[#FAF6F0] transition hover:text-[#D88C5A] sm:px-6"
+                className="flex w-full items-center justify-between gap-6 py-6 text-left transition hover:text-burgundy"
               >
-                <span>{faq.question}</span>
+                <span className="font-serif text-xl leading-snug text-espresso sm:text-[1.4rem]">
+                  {faq.question}
+                </span>
                 <span
                   aria-hidden="true"
-                  className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#C8D1BE]/25 text-[#D88C5A] transition-transform duration-500 ${
-                    isOpen ? "rotate-45" : ""
+                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/60 text-burgundy transition-transform duration-500 ${
+                    isOpen ? "rotate-45 bg-gold/15" : ""
                   }`}
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
@@ -49,11 +46,13 @@ export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
               role="region"
               aria-labelledby={`faq-button-${index}`}
               className={`grid transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                isOpen
+                  ? "grid-rows-[1fr] opacity-100"
+                  : "grid-rows-[0fr] opacity-0"
               }`}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 text-sm leading-relaxed text-[#B8C0B0] sm:px-6">
+                <p className="max-w-3xl pb-7 pr-10 text-sm leading-relaxed text-muted">
                   {faq.answer}
                 </p>
               </div>

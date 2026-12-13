@@ -2,12 +2,14 @@ import { baseUrl, site } from "./site";
 
 export const cafeSchema = {
   "@context": "https://schema.org",
-  "@type": "CafeOrCoffeeShop",
-  "@id": `${baseUrl}/#cafe`,
+  "@type": ["Restaurant", "CafeOrCoffeeShop", "LocalBusiness"],
+  "@id": `${baseUrl}/#restaurant`,
   name: site.name,
   alternateName: site.alternateName,
   description: site.shortDescription,
   url: baseUrl,
+  hasMenu: `${baseUrl}/menu`,
+  menu: `${baseUrl}/menu`,
   telephone: site.phoneSchema,
   image: [
     `${baseUrl}/images/brew-the-heaven-interior-asiyana-lucknow.webp`,
@@ -19,6 +21,9 @@ export const cafeSchema = {
   servesCuisine: site.cuisines,
   currenciesAccepted: "INR",
   paymentAccepted: "Cash, UPI, Credit Card, Debit Card",
+  acceptsReservations: true,
+  publicAccess: true,
+  smokingAllowed: false,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.streetAddress,
@@ -59,16 +64,51 @@ export const cafeSchema = {
   sameAs: [site.instagram, site.mapsUrl],
   amenityFeature: [
     { "@type": "LocationFeatureSpecification", name: "Free Wi-Fi", value: true },
-    { "@type": "LocationFeatureSpecification", name: "Work friendly seating", value: true },
-    { "@type": "LocationFeatureSpecification", name: "Outdoor garden seating", value: true },
-    { "@type": "LocationFeatureSpecification", name: "Air conditioned indoor hall", value: true },
-    { "@type": "LocationFeatureSpecification", name: "Vegetarian and eggless options", value: true },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Work friendly seating",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Outdoor garden seating",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Air conditioned indoor hall",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Vegetarian and eggless options",
+      value: true,
+    },
   ],
   areaServed: [
     { "@type": "City", name: "Lucknow" },
     { "@type": "Place", name: "Ashiyana, Lucknow" },
     { "@type": "Place", name: "LDA Colony Sector L, Lucknow" },
+    { "@type": "Place", name: "Khazana Market, Lucknow" },
+    { "@type": "Place", name: "Bhootnath Market, Lucknow" },
   ],
+};
+
+export const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${baseUrl}/#organization`,
+  name: site.name,
+  url: baseUrl,
+  logo: `${baseUrl}/icon.svg`,
+  sameAs: [site.instagram, site.mapsUrl],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: site.phoneSchema,
+    contactType: "reservations",
+    areaServed: "IN",
+    availableLanguage: ["English", "Hindi"],
+  },
 };
 
 export type Faq = { question: string; answer: string };
@@ -85,7 +125,7 @@ export const homeFaqs: Faq[] = [
       "Brew The Heaven is open every day from 11:00 AM to 11:00 PM, including Sundays and public holidays. The kitchen closes at 10:30 PM, so the last food order is best placed before then.",
   },
   {
-    question: "How do I reserve a table at the best cafe near Khazana Market?",
+    question: "How do I reserve a table near Khazana Market?",
     answer:
       "Call or WhatsApp +91 87557 00409, or send the table inquiry form on our contact page. Share your date, time, group size and any birthday or celebration request, and our team confirms your table on WhatsApp.",
   },

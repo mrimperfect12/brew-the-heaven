@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/MotionPrimitives";
 import { JsonLd } from "@/components/JsonLd";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SectionHeading } from "@/components/SectionHeading";
 import { photos } from "@/lib/images";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -10,9 +11,9 @@ import { bookingWhatsApp, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Story | Specialty Cafe in Ashiyana, Lucknow",
+  title: "Our Story | Restaurant & Cafe in Ashiyana, Lucknow | Brew The Heaven",
   description:
-    "The story of Brew The Heaven, a specialty cafe near Khazana Market Chauraha, Ashiyana, Lucknow. Locally roasted beans, hygiene first, work-friendly corners",
+    "The story of Brew The Heaven, an all-day restaurant and garden cafe near Khazana Market Chauraha, Ashiyana, Lucknow. Sourced coffee, a hygiene-first kitchen and rooms built for slow hours.",
   path: "/about",
 });
 
@@ -39,87 +40,172 @@ const values = [
   },
 ];
 
+const preparation = [
+  {
+    title: "The bar",
+    detail:
+      "Espresso is dialled in twice a day because Lucknow humidity moves the grind. Filter and cold brew come from the same fresh crop, and decaf has its own grinder.",
+  },
+  {
+    title: "The tandoor and wok",
+    detail:
+      "Paneer is cut fresh each morning. The wok runs on a high flame, one order at a time, so the capsicum stays crisp and the glaze never turns watery.",
+  },
+  {
+    title: "The bake counter",
+    detail:
+      "Eggless bakes are mixed in a separate bowl and labelled on the counter. Celebration cakes need two days notice, because they are baked to order.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
-      <section className="pb-12 pt-28 sm:pt-32 lg:pt-40">
-        <div className="section-shell grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-          <Reveal>
-            <p className="eyebrow">Our Story</p>
-            <h1 className="mt-4 max-w-2xl font-serif text-4xl leading-[1.1] tracking-editorial sm:text-5xl">
-              A specialty cafe in Ashiyana, built around one good cup
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#B8C0B0]">
-              Brew The Heaven sits in Sector L, LDA Colony, a minute from
-              Khazana Market Chauraha. It began as a small coffee counter inside
-              a family property and grew into a full cafe with a garden, a chai
-              gate and a reading corner.
-            </p>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#B8C0B0]">
-              The idea never changed: serve coffee worth travelling for, in a
-              room that feels like a friend’s verandah, at prices the
-              neighbourhood can use every week.
-            </p>
-          </Reveal>
+      <section className="pb-14 pt-32 lg:pb-20 lg:pt-40">
+        <div className="section-shell">
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "About", path: "/about" },
+            ]}
+          />
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+            <Reveal>
+              <p className="eyebrow">Our Story</p>
+              <h1 className="mt-6 max-w-2xl font-serif text-[2.6rem] leading-[1.02] sm:text-[3.6rem] lg:text-[4.1rem]">
+                An old house in Sector L,{" "}
+                <em className="italic text-burgundy">turned into a table for the neighbourhood.</em>
+              </h1>
+              <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-muted">
+                Brew The Heaven is a garden cafe and all-day kitchen at 263, Plot
+                1A, LDA Colony, near Khazana Market Chauraha. We kept the house,
+                planted the garden and built a room that feels like a
+                friend&rsquo;s verandah, at prices the neighbourhood can use
+                every week.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/menu" className="btn-primary">
+                  See the Menu
+                </Link>
+                <Link href="/gallery" className="btn-secondary">
+                  View the Gallery
+                </Link>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.15}>
-            <div className="overflow-hidden rounded-2xl border border-[#C8D1BE]/15">
-              <Image
-                src={photos.ceiling.src}
-                alt={photos.ceiling.alt}
-                width={photos.ceiling.width}
-                height={photos.ceiling.height}
-                priority
-                sizes="(max-width: 1024px) 92vw, 520px"
-                className="h-[26rem] w-full object-cover sm:h-[34rem]"
-              />
-            </div>
-          </Reveal>
+            <Reveal delay={0.12}>
+              <div className="relative">
+                <div className="overflow-hidden rounded-[2rem] border border-white/70 shadow-glass">
+                  <Image
+                    src={photos.ceiling.src}
+                    alt={photos.ceiling.alt}
+                    width={photos.ceiling.width}
+                    height={photos.ceiling.height}
+                    priority
+                    sizes="(max-width: 1024px) 92vw, 520px"
+                    className="h-[26rem] w-full object-cover sm:h-[34rem]"
+                  />
+                </div>
+                <div className="glass-card absolute -bottom-6 -left-3 px-5 py-4 sm:-left-8">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.26em] text-sage">
+                    The main hall
+                  </p>
+                  <p className="mt-1 font-serif text-lg italic">
+                    Woven light over dark wood
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="roast-heading" className="py-16 lg:py-24">
-        <div className="section-shell grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <section aria-labelledby="philosophy-heading" className="py-16 lg:py-24">
+        <div className="section-shell">
           <Reveal>
-            <div className="overflow-hidden rounded-2xl border border-[#C8D1BE]/15">
-              <Image
-                src={photos.latte.src}
-                alt={photos.latte.alt}
-                width={photos.latte.width}
-                height={photos.latte.height}
-                sizes="(max-width: 1024px) 92vw, 520px"
-                className="h-[24rem] w-full object-cover transition duration-700 hover:scale-105 sm:h-[30rem]"
-              />
+            <SectionHeading
+              eyebrow="What We Hold To"
+              title={
+                <>
+                  Four standards we{" "}
+                  <em className="italic text-burgundy">do not trade away</em>
+                </>
+              }
+              description="These are the rules the kitchen and the bar open with each morning."
+              headingId="philosophy-heading"
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2">
+            {values.map((value, index) => (
+              <Reveal key={value.title} delay={index * 0.07}>
+                <article className="glass-card h-full p-7 transition duration-700 hover:-translate-y-1 hover:border-gold/60 hover:shadow-gold">
+                  <p className="font-serif text-sm italic text-gold">
+                    0{index + 1}
+                  </p>
+                  <h3 className="mt-3 font-serif text-[1.5rem] tracking-editorial">
+                    {value.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {value.detail}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="preparation-heading" className="py-16 lg:py-24">
+        <div className="section-shell grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <Reveal>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="overflow-hidden rounded-[1.75rem] border border-white/70 shadow-glass">
+                <Image
+                  src={photos.latte.src}
+                  alt={photos.latte.alt}
+                  width={photos.latte.width}
+                  height={photos.latte.height}
+                  sizes="(max-width: 1024px) 45vw, 280px"
+                  className="h-[20rem] w-full object-cover transition duration-700 hover:scale-105 sm:h-[25rem]"
+                />
+              </div>
+              <div className="mt-10 overflow-hidden rounded-[1.75rem] border border-white/70 shadow-glass">
+                <Image
+                  src={photos.paneerTikka.src}
+                  alt={photos.paneerTikka.alt}
+                  width={photos.paneerTikka.width}
+                  height={photos.paneerTikka.height}
+                  sizes="(max-width: 1024px) 45vw, 280px"
+                  className="h-[20rem] w-full object-cover transition duration-700 hover:scale-105 sm:h-[25rem]"
+                />
+              </div>
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <p className="eyebrow">Locally Roasted</p>
+            <p className="eyebrow">In the Kitchen</p>
             <h2
-              id="roast-heading"
-              className="mt-4 font-serif text-3xl leading-tight tracking-editorial sm:text-4xl"
+              id="preparation-heading"
+              className="mt-5 font-serif text-[2rem] leading-[1.06] sm:text-[2.8rem]"
             >
-              Small batches, ground to order, never sitting in a hopper
+              Ground to order.{" "}
+              <em className="italic text-burgundy">Cooked after you ask.</em>
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#B8C0B0]">
-              Green beans arrive from two estates we visit each season. We roast
-              fifteen kilos at a time, rest the beans for four days, then use
-              them within three weeks. Espresso is dialled in twice a day,
-              because Lucknow humidity moves the grind.
+            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
+              Nothing here is held under a lamp. The coffee is weighed and
+              ground for each cup, the paneer is cut the same morning, and the
+              wok only starts when the order reaches the pass.
             </p>
-            <ul className="mt-6 space-y-3 text-sm text-[#B8C0B0]">
-              {[
-                "Single origin arabica, medium roast for milk drinks",
-                "Separate grinder for decaf, so no cross-contamination",
-                "Filter and cold brew from the same fresh crop",
-                "Oat and lactose-free milk available on request",
-              ].map((line) => (
-                <li key={line} className="flex gap-3">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D88C5A]" />
-                  <span>{line}</span>
-                </li>
+            <dl className="mt-8 space-y-5">
+              {preparation.map((item) => (
+                <div key={item.title} className="border-l border-gold/50 pl-5">
+                  <dt className="font-serif text-xl">{item.title}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-muted">
+                    {item.detail}
+                  </dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </Reveal>
         </div>
       </section>
@@ -129,13 +215,18 @@ export default function AboutPage() {
           <Reveal>
             <SectionHeading
               eyebrow="The Space"
-              title="Work-friendly by day, hangout cafe by night"
+              title={
+                <>
+                  Work-friendly by day,{" "}
+                  <em className="italic text-burgundy">hangout cafe by night</em>
+                </>
+              }
               description="Two rooms, a garden and a chai gate. Choose by mood: laptop and plug point inside, conversation and fairy lights outside."
               headingId="atmosphere-heading"
             />
           </Reveal>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             <Reveal>
               <article className="glass-card h-full overflow-hidden">
                 <Image
@@ -146,11 +237,11 @@ export default function AboutPage() {
                   sizes="(max-width: 768px) 92vw, 560px"
                   className="h-64 w-full object-cover transition duration-700 hover:scale-105"
                 />
-                <div className="p-6">
-                  <h3 className="font-serif text-2xl tracking-editorial">
+                <div className="p-7">
+                  <h3 className="font-serif text-[1.6rem] tracking-editorial">
                     The mural room
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#B8C0B0]">
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
                     Air conditioned, wide tables, plug points along the wall and
                     the mural painted by a Lucknow artist. Best for laptop work
                     from 11 AM to 4 PM.
@@ -169,11 +260,11 @@ export default function AboutPage() {
                   sizes="(max-width: 768px) 92vw, 560px"
                   className="h-64 w-full object-cover transition duration-700 hover:scale-105"
                 />
-                <div className="p-6">
-                  <h3 className="font-serif text-2xl tracking-editorial">
+                <div className="p-7">
+                  <h3 className="font-serif text-[1.6rem] tracking-editorial">
                     The chai garden
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#B8C0B0]">
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
                     Gravel paths, a swing seat, the Buddha statue and the bamboo
                     chai counter. Best after sunset, and for birthdays.
                   </p>
@@ -184,42 +275,45 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="values-heading" className="py-16 lg:py-24">
+      <section aria-labelledby="chef-heading" className="py-16 lg:py-24">
         <div className="section-shell">
           <Reveal>
-            <SectionHeading
-              eyebrow="What We Hold To"
-              title="Four standards we do not trade away"
-              headingId="values-heading"
-            />
+            <div className="glass-card grid gap-8 p-8 sm:p-12 lg:grid-cols-[auto_1fr] lg:items-center">
+              <p
+                aria-hidden="true"
+                className="font-serif text-[5rem] leading-none text-gold"
+              >
+                &ldquo;
+              </p>
+              <div>
+                <h2
+                  id="chef-heading"
+                  className="font-serif text-[1.8rem] leading-snug sm:text-[2.3rem]"
+                >
+                  &ldquo;A plate should taste of the hour it was cooked in,{" "}
+                  <em className="italic text-burgundy">not the night before.</em>&rdquo;
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-muted">
+                  A note from the kitchen team at Brew The Heaven. Our chef
+                  profile is being written with the team; ask at the counter and
+                  we will tell you who cooked your plate.
+                </p>
+              </div>
+            </div>
           </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {values.map((value, index) => (
-              <Reveal key={value.title} delay={index * 0.08}>
-                <article className="glass-card h-full p-6 transition duration-500 hover:-translate-y-1 hover:border-[#D88C5A]/50 hover:shadow-[0_12px_35px_rgba(216,140,90,0.16)]">
-                  <h3 className="font-serif text-xl tracking-editorial">
-                    {value.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#B8C0B0]">
-                    {value.detail}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="py-8 lg:py-12">
         <div className="section-shell">
           <Reveal>
-            <div className="glass-card flex flex-col items-start gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+            <div className="flex flex-col items-start gap-6 rounded-[2rem] border border-espresso/10 bg-cream/70 p-8 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between sm:p-10">
               <div>
                 <p className="eyebrow">Come In</p>
-                <h2 className="mt-3 font-serif text-2xl tracking-editorial sm:text-3xl">
+                <h2 className="mt-3 font-serif text-[1.8rem] tracking-editorial sm:text-[2.2rem]">
                   We are open every day, 11 AM to 11 PM
                 </h2>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#B8C0B0]">
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
                   {site.fullAddress}. Phone or WhatsApp {site.phoneDisplay}.
                 </p>
               </div>
