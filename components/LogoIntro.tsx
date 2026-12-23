@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { INTRO_EXIT_EVENT, INTRO_STORAGE_KEY } from "@/lib/intro";
+import { INTRO_EXIT_EVENT } from "@/lib/intro";
 import { CafeLogo } from "./CafeLogo";
 
 declare global {
@@ -14,7 +14,8 @@ declare global {
 type IntroMode = "play" | "reduced";
 
 /**
- * Cinematic logo intro for the homepage. Shows once per browsing session.
+ * Cinematic logo intro for the homepage. Plays on every full load and
+ * refresh of the homepage; in-app navigations do not replay it.
  * The overlay is hidden by CSS unless the bootstrap script sets
  * data-intro on <html>, so the site is fully usable without JavaScript.
  */
@@ -34,12 +35,6 @@ export function LogoIntro() {
     let started = false;
     let ctx: { revert: () => void } | undefined;
     let reducedTimer = 0;
-
-    try {
-      sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
-    } catch {
-      /* storage can be blocked; the intro still runs for this page view */
-    }
 
     const revealPage = () => {
       window.dispatchEvent(new Event(INTRO_EXIT_EVENT));
