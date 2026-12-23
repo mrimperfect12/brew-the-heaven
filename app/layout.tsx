@@ -7,9 +7,11 @@ import { MobileActionBar } from "@/components/MobileActionBar";
 import { AmbientMesh } from "@/components/AmbientMesh";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@/components/Analytics";
+import { LogoIntro } from "@/components/LogoIntro";
 import { cafeSchema, organizationSchema } from "@/lib/schema";
 import { baseUrl, site } from "@/lib/site";
 import { ogImage } from "@/lib/images";
+import { INTRO_BOOTSTRAP_SCRIPT } from "@/lib/intro";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -96,6 +98,11 @@ export default function RootLayout({
       className={`${cormorant.variable} ${manrope.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: INTRO_BOOTSTRAP_SCRIPT }}
+        />
+      </head>
       <body
         className="min-h-screen bg-ivory pb-[4.5rem] text-ink antialiased md:pb-0"
         suppressHydrationWarning
@@ -111,6 +118,7 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <SiteFooter />
         <MobileActionBar />
+        <LogoIntro />
         <JsonLd data={cafeSchema} id="cafe-schema" />
         <JsonLd data={organizationSchema} id="organization-schema" />
         <Analytics />

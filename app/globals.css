@@ -187,3 +187,173 @@
     @apply scale-x-100;
   }
 }
+
+/* ---------- Cinematic logo intro ---------- */
+
+html[data-intro] {
+  overflow: hidden;
+}
+
+.intro-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  isolation: isolate;
+  background: #150d0b;
+  pointer-events: none;
+}
+
+html[data-intro="play"] .intro-overlay,
+html[data-intro="reduced"] .intro-overlay {
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+
+.intro-mask {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.intro-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 44%, rgba(197, 164, 109, 0.14), transparent 70%),
+    radial-gradient(ellipse 85% 60% at 50% 118%, rgba(100, 31, 50, 0.38), transparent 65%),
+    linear-gradient(180deg, #1a100d 0%, #211613 48%, #130c0a 100%);
+}
+
+.intro-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22/%3E%3C/filter%3E%3Crect width=%22160%22 height=%22160%22 filter=%22url(%23n)%22/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.intro-glow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(86vw, 44rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(197, 164, 109, 0.3) 0%,
+    rgba(197, 164, 109, 0.11) 36%,
+    transparent 68%
+  );
+  filter: blur(8px);
+  will-change: transform, opacity;
+}
+
+.intro-lockup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.intro-emblem {
+  display: block;
+  width: clamp(12rem, 40vw, 16rem);
+  height: auto;
+  overflow: visible;
+}
+
+/* Drawable strokes: full dash at offset 0, hidden at offset 1. */
+.intro-emblem [data-draw] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+html[data-intro="play"] .intro-emblem [data-draw] {
+  stroke-dashoffset: 1;
+}
+
+/* Pre-animation state for the scripted intro (avoids a flash before GSAP). */
+html[data-intro="play"] .intro-overlay [data-part="glow"],
+html[data-intro="play"] .intro-overlay [data-part="cup"],
+html[data-intro="play"] .intro-overlay [data-part="saucer"],
+html[data-intro="play"] .intro-overlay [data-part="star"],
+html[data-intro="play"] .intro-overlay [data-part="wordmark"],
+html[data-intro="play"] .intro-overlay [data-part="rule"],
+html[data-intro="play"] .intro-overlay [data-part="caption"],
+html[data-intro="play"] .intro-overlay [data-part="sheen"] {
+  opacity: 0;
+}
+
+.intro-wordmark {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1rem, 3vw, 1.5rem);
+  margin-right: -0.34em;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 9vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: 0.34em;
+}
+
+.intro-letter {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.06em 0 0.04em;
+  margin: -0.06em 0 -0.04em;
+}
+
+.intro-letter-inner {
+  display: inline-block;
+  background: linear-gradient(180deg, #fbf4e6 0%, #f0e2c8 55%, #d9bc8b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  will-change: transform;
+}
+
+.intro-rule {
+  margin-top: clamp(1rem, 2.6vw, 1.35rem);
+  height: 1px;
+  width: clamp(4rem, 12vw, 6rem);
+  background: linear-gradient(90deg, transparent, #c5a46d 50%, transparent);
+  transform-origin: center;
+}
+
+.intro-caption {
+  margin-top: 0.95rem;
+  padding-left: 0.34em;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  color: rgba(226, 200, 148, 0.78);
+}
+
+.intro-sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 54%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(250, 238, 214, 0.32) 50%,
+    transparent 100%
+  );
+  filter: blur(10px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+}

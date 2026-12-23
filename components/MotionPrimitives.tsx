@@ -1,7 +1,9 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { INTRO_EXIT_EVENT } from "@/lib/intro";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -39,6 +41,16 @@ export function Reveal({ children, className, delay = 0, y = 28 }: RevealProps) 
  */
 export function HeroReveal({ children, className, delay = 0 }: RevealProps) {
   const reduce = useReducedMotion();
+  const [waiting, setWaiting] = useState(false);
+
+  // If the logo intro is playing, hold the rise until it starts to exit.
+  useEffect(() => {
+    if (!document.documentElement.hasAttribute("data-intro")) return;
+    setWaiting(true);
+    const onExit = () => setWaiting(false);
+    window.addEventListener(INTRO_EXIT_EVENT, onExit);
+    return () => window.removeEventListener(INTRO_EXIT_EVENT, onExit);
+  }, []);
 
   if (reduce) {
     return <div className={className}>{children}</div>;
@@ -48,8 +60,12 @@ export function HeroReveal({ children, className, delay = 0 }: RevealProps) {
     <motion.div
       className={className}
       initial={{ y: 26, scale: 0.99 }}
-      animate={{ y: 0, scale: 1 }}
-      transition={{ duration: 0.9, delay, ease: EASE }}
+      animate={
+        waiting
+          ? { opacity: 0, y: 30, scale: 0.99 }
+          : { opacity: 1, y: 0, scale: 1 }
+      }
+      transition={{ duration: 0.9, delay: waiting ? 0 : delay, ease: EASE }}
     >
       {children}
     </motion.div>
