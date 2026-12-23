@@ -45,7 +45,7 @@ export function SiteHeader() {
         >
           <Link
             href="/"
-            aria-label="Brew The Heaven home, cafe and kitchen in Ashiyana, Lucknow"
+            aria-label="Cafe home, cafe and kitchen in Green Park, Pune"
             className="group flex items-center gap-3"
           >
             <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/70 bg-espresso font-serif text-base font-semibold text-gold transition duration-500 group-hover:bg-burgundy">
@@ -53,10 +53,10 @@ export function SiteHeader() {
             </span>
             <span className="leading-tight">
               <span className="block font-serif text-[1.35rem] tracking-editorial text-espresso sm:text-[1.5rem]">
-                Brew The Heaven
+                Cafe
               </span>
               <span className="block text-[9px] font-semibold uppercase tracking-[0.3em] text-sage">
-                Cafe &amp; Kitchen · Lucknow
+                Cafe &amp; Kitchen · Pune
               </span>
             </span>
           </Link>

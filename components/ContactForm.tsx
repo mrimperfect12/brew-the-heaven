@@ -18,7 +18,7 @@ const eventTypes = [
   "Private event or meetup",
 ] as const;
 
-const PHONE_LABEL = "+91 87557 00409";
+const PHONE_LABEL = "+91 55500 00000";
 
 export function ContactForm({ accessKey }: { accessKey: string }) {
   const [state, setState] = useState<FormState>("idle");
@@ -69,8 +69,8 @@ export function ContactForm({ accessKey }: { accessKey: string }) {
 
     const data = new FormData(form);
     data.append("access_key", accessKey);
-    data.append("subject", "Table booking request — Brew The Heaven website");
-    data.append("from_name", "Brew The Heaven Website");
+    data.append("subject", "Table booking request — Cafe website");
+    data.append("from_name", "Cafe Website");
 
     setState("sending");
     setMessage("");
@@ -85,7 +85,7 @@ export function ContactForm({ accessKey }: { accessKey: string }) {
       if (response.ok && result.success) {
         setState("sent");
         setMessage(
-          "Thank you. Your request reached our Ashiyana team. We reply on WhatsApp within cafe hours, 11 AM to 11 PM.",
+          "Thank you. Your request reached our Green Park team. We reply on WhatsApp within cafe hours, 11 AM to 11 PM.",
         );
         form.reset();
         setErrors({});

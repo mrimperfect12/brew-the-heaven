@@ -11,9 +11,9 @@ import { bookingWhatsApp, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Story | Restaurant & Cafe in Ashiyana, Lucknow | Brew The Heaven",
+  title: "Our Story | Restaurant & Cafe in Green Park, Pune | Cafe",
   description:
-    "The story of Brew The Heaven, an all-day restaurant and garden cafe near Khazana Market Chauraha, Ashiyana, Lucknow. Sourced coffee, a hygiene-first kitchen and rooms built for slow hours.",
+    "The story of Cafe, an all-day restaurant and garden cafe near Fountain Circle, Green Park, Pune. Sourced coffee, a hygiene-first kitchen and rooms built for slow hours.",
   path: "/about",
 });
 
@@ -36,7 +36,7 @@ const values = [
   {
     title: "Fair prices, real portions",
     detail:
-      "A cafe in Ashiyana should be affordable for the neighbourhood that keeps it running. Plates are sized for sharing, not for photographs.",
+      "A cafe in Green Park should be affordable for the neighbourhood that keeps it running. Plates are sized for sharing, not for photographs.",
   },
 ];
 
@@ -44,7 +44,7 @@ const preparation = [
   {
     title: "The bar",
     detail:
-      "Espresso is dialled in twice a day because Lucknow humidity moves the grind. Filter and cold brew come from the same fresh crop, and decaf has its own grinder.",
+      "Espresso is dialled in twice a day because Pune humidity moves the grind. Filter and cold brew come from the same fresh crop, and decaf has its own grinder.",
   },
   {
     title: "The tandoor and wok",
@@ -73,12 +73,13 @@ export default function AboutPage() {
             <Reveal>
               <p className="eyebrow">Our Story</p>
               <h1 className="mt-6 max-w-2xl font-serif text-[2.6rem] leading-[1.02] sm:text-[3.6rem] lg:text-[4.1rem]">
-                An old house in Sector L,{" "}
+                An old house in Sector 5,{" "}
                 <em className="italic text-burgundy">turned into a table for the neighbourhood.</em>
               </h1>
               <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-muted">
-                Brew The Heaven is a garden cafe and all-day kitchen at 263, Plot
-                1A, LDA Colony, near Khazana Market Chauraha. We kept the house,
+                Cafe is a garden cafe and all-day kitchen at Shop
+                4, Sample Plaza, 14 Demo Road, Palm Grove, near Fountain Circle. We
+                kept the house,
                 planted the garden and built a room that feels like a
                 friend&rsquo;s verandah, at prices the neighbourhood can use
                 every week.
@@ -243,7 +244,7 @@ export default function AboutPage() {
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     Air conditioned, wide tables, plug points along the wall and
-                    the mural painted by a Lucknow artist. Best for laptop work
+                    the mural painted by a Pune artist. Best for laptop work
                     from 11 AM to 4 PM.
                   </p>
                 </div>
@@ -294,7 +295,7 @@ export default function AboutPage() {
                   <em className="italic text-burgundy">not the night before.</em>&rdquo;
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-muted">
-                  A note from the kitchen team at Brew The Heaven. Our chef
+                  A note from the kitchen team at Cafe. Our chef
                   profile is being written with the team; ask at the counter and
                   we will tell you who cooked your plate.
                 </p>

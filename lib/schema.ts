@@ -86,11 +86,11 @@ export const cafeSchema = {
     },
   ],
   areaServed: [
-    { "@type": "City", name: "Lucknow" },
-    { "@type": "Place", name: "Ashiyana, Lucknow" },
-    { "@type": "Place", name: "LDA Colony Sector L, Lucknow" },
-    { "@type": "Place", name: "Khazana Market, Lucknow" },
-    { "@type": "Place", name: "Bhootnath Market, Lucknow" },
+    { "@type": "City", name: "Pune" },
+    { "@type": "Place", name: "Green Park, Pune" },
+    { "@type": "Place", name: "Palm Grove Sector 5, Pune" },
+    { "@type": "Place", name: "Fountain Circle, Pune" },
+    { "@type": "Place", name: "Green Park, Pune" },
   ],
 };
 
@@ -115,34 +115,34 @@ export type Faq = { question: string; answer: string };
 
 export const homeFaqs: Faq[] = [
   {
-    question: "Where exactly is Brew The Heaven in Ashiyana, Lucknow?",
+    question: "Where exactly is Cafe in Green Park, Pune?",
     answer:
-      "Brew The Heaven is at 263, Plot 1A, LDA Colony, Sector L, near Khazana Market Chauraha, Ashiyana, Lucknow, Uttar Pradesh 226012. It is a short walk from Khazana Market and easy to reach from Sector L, Sector M and the Ashiyana ring road.",
+      "Cafe is at Shop 4, Sample Plaza, 14 Demo Road, Palm Grove, Sector 5, near Fountain Circle, Green Park, Pune, Maharashtra 411001. It is a short walk from Fountain Circle and easy to reach from Sector 5, Sector 6 and the Green Park ring road.",
   },
   {
-    question: "What are the opening hours of Brew The Heaven?",
+    question: "What are the opening hours of Cafe?",
     answer:
-      "Brew The Heaven is open every day from 11:00 AM to 11:00 PM, including Sundays and public holidays. The kitchen closes at 10:30 PM, so the last food order is best placed before then.",
+      "Cafe is open every day from 11:00 AM to 11:00 PM, including Sundays and public holidays. The kitchen closes at 10:30 PM, so the last food order is best placed before then.",
   },
   {
-    question: "How do I reserve a table near Khazana Market?",
+    question: "How do I reserve a table near Fountain Circle?",
     answer:
-      "Call or WhatsApp +91 87557 00409, or send the table inquiry form on our contact page. Share your date, time, group size and any birthday or celebration request, and our team confirms your table on WhatsApp.",
+      "Call or WhatsApp +91 55500 00000, or send the table inquiry form on our contact page. Share your date, time, group size and any birthday or celebration request, and our team confirms your table on WhatsApp.",
   },
   {
-    question: "Does Brew The Heaven serve eggless cakes and desserts?",
+    question: "Does Cafe serve eggless cakes and desserts?",
     answer:
       "Yes. Our dessert counter carries eggless brownies, eggless cheesecake slices and eggless waffles, and we can arrange an eggless celebration cake for birthdays with two days notice. Every menu item carries a Veg, Eggless or Contains Egg tag.",
   },
   {
-    question: "Is Brew The Heaven good for work, study or a quiet hangout?",
+    question: "Is Cafe good for work, study or a quiet hangout?",
     answer:
       "Yes. The indoor hall has free Wi-Fi, charging points and wide tables, and the library corner stays quiet through the afternoon. The garden and chai gate are better for groups and evening hangouts.",
   },
   {
-    question: "Is parking available near Brew The Heaven, Sector L?",
+    question: "Is parking available near Cafe, Sector 5?",
     answer:
-      "There is free two-wheeler parking in front of the cafe on the LDA Colony service lane and paid four-wheeler parking near Khazana Market Chauraha, about a one minute walk away.",
+      "There is free two-wheeler parking in front of the cafe on the Palm Grove service lane and paid four-wheeler parking near Fountain Circle, about a one minute walk away.",
   },
 ];
 

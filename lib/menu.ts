@@ -21,7 +21,7 @@ export type MenuCategory = {
  * live prices before launch, and keep lib/menu.ts as the only source.
  */
 export const menuNote =
-  "Prices are being finalised for this launch build. Call +91 87557 00409 for today's rates, or check the counter menu in the cafe.";
+  "Prices are being finalised for this launch build. Call +91 55500 00000 for today's rates, or check the counter menu in the cafe.";
 
 export const signatureDishes = [
   {

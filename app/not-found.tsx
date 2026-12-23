@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 
 export const metadata = {
-  title: "Page not found | Brew The Heaven, Ashiyana Lucknow",
+  title: "Page not found | Cafe, Green Park Pune",
   robots: { index: false, follow: true },
 };
 

@@ -18,7 +18,7 @@ export default function Error({
             <em className="italic text-burgundy">This page is not.</em>
           </h1>
           <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted">
-            Try the page again, or call +91 87557 00409 to book your table
+            Try the page again, or call +91 55500 00000 to book your table
             directly.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">

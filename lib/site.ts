@@ -1,41 +1,41 @@
 export const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://brewtheheaven.in";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://cafe.example";
 
 export const site = {
-  name: "Brew The Heaven",
-  alternateName: "Brew the heaven",
+  name: "Cafe",
+  alternateName: "Cafe",
   category: "Restaurant",
-  tagline: "Garden Cafe & All-Day Kitchen in Ashiyana, Lucknow",
+  tagline: "Garden Cafe & All-Day Kitchen in Green Park, Pune",
   shortDescription:
-    "Brew The Heaven is an all-day restaurant and garden cafe in Ashiyana, Lucknow serving specialty coffee, North Indian and Indo-Chinese plates, all-day breakfast and eggless desserts from 11 AM to 11 PM daily.",
-  phoneDisplay: "+91 87557 00409",
-  phoneHref: "tel:+918755700409",
-  phoneSchema: "+91-87557-00409",
-  whatsappNumber: "918755700409",
-  instagram: "https://www.instagram.com/brewtheheaven_bth/",
-  instagramHandle: "@brewtheheaven_bth",
+    "Cafe is an all-day restaurant and garden cafe in Green Park, Pune serving specialty coffee, North Indian and Indo-Chinese plates, all-day breakfast and eggless desserts from 11 AM to 11 PM daily.",
+  phoneDisplay: "+91 55500 00000",
+  phoneHref: "tel:+915550000000",
+  phoneSchema: "+91-55500-00000",
+  whatsappNumber: "915550000000",
+  instagram: "https://www.instagram.com/cafe_demo/",
+  instagramHandle: "@cafe_demo",
   mapsUrl:
-    "https://maps.google.com/?q=Brew+The+Heaven+263+A+1+LDA+Colony+Sector+L+Ashiyana+Lucknow+226012",
+    "https://maps.google.com/?q=Cafe+Sample+Plaza+Demo+Road+Green+Park+Pune",
   googleReviewsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Brew+The+Heaven+LDA+Colony+Sector+L+Ashiyana+Lucknow",
+    "https://www.google.com/maps/search/?api=1&query=Cafe+Green+Park+Pune",
   mapEmbedUrl:
-    "https://www.google.com/maps?q=Brew+The+Heaven+263+Plot+1A+LDA+Colony+Sector+L+Ashiyana+Lucknow+226012&output=embed",
+    "https://www.google.com/maps?q=Sample+Plaza+Demo+Road+Green+Park+Pune+411001&output=embed",
   address: {
     streetAddress:
-      "263, Plot 1A, LDA Colony, Sector L, near Khazana Market Chauraha, Ashiyana",
-    addressLocality: "Lucknow",
-    addressRegion: "Uttar Pradesh",
-    postalCode: "226012",
+      "Shop 4, Sample Plaza, 14 Demo Road, Palm Grove, Sector 5, near Fountain Circle, Green Park",
+    addressLocality: "Pune",
+    addressRegion: "Maharashtra",
+    postalCode: "411001",
     addressCountry: "IN",
   },
   addressLines: [
-    "263, Plot 1A, LDA Colony, Sector L,",
-    "near Khazana Market Chauraha,",
-    "Ashiyana, Lucknow, Uttar Pradesh 226012",
+    "Shop 4, Sample Plaza, 14 Demo Road,",
+    "Palm Grove, Sector 5, near Fountain Circle,",
+    "Green Park, Pune, Maharashtra 411001",
   ],
   fullAddress:
-    "263, Plot 1A, LDA Colony, Sector L, near Khazana Market Chauraha, Ashiyana, Lucknow, Uttar Pradesh 226012",
-  geo: { latitude: 26.7905, longitude: 80.9195 },
+    "Shop 4, Sample Plaza, 14 Demo Road, Palm Grove, Sector 5, near Fountain Circle, Green Park, Pune, Maharashtra 411001",
+  geo: { latitude: 18.5204, longitude: 73.8567 },
   hours: {
     label: "Daily, 11:00 AM – 11:00 PM",
     opens: "11:00",
@@ -53,18 +53,18 @@ export const site = {
     "Desserts",
   ],
   keywords: [
-    "Best restaurant in Ashiyana Lucknow",
-    "Best food in Ashiyana Lucknow",
-    "Best dining place in Ashiyana Lucknow",
-    "Family restaurant in Ashiyana Lucknow",
-    "Best vegetarian restaurant in Ashiyana Lucknow",
-    "Best North Indian restaurant in Ashiyana Lucknow",
-    "Best paneer tikka in Ashiyana Lucknow",
-    "Best chilli paneer near Khazana Market",
-    "Restaurant near Khazana Market Chauraha",
-    "Cafe near Bhootnath Market Lucknow",
-    "Brew The Heaven Lucknow",
-    "Brew The Heaven Ashiyana",
+    "Best restaurant in Green Park Pune",
+    "Best food in Green Park Pune",
+    "Best dining place in Green Park Pune",
+    "Family restaurant in Green Park Pune",
+    "Best vegetarian restaurant in Green Park Pune",
+    "Best North Indian restaurant in Green Park Pune",
+    "Best paneer tikka in Green Park Pune",
+    "Best chilli paneer near Fountain Circle",
+    "Restaurant near Fountain Circle",
+    "Cafe near Green Park",
+    "Cafe Pune",
+    "Cafe Green Park",
   ],
 };
 
@@ -80,5 +80,5 @@ export const navLinks = [
 ];
 
 export const bookingWhatsApp = whatsappLink(
-  "Hi Brew The Heaven, I would like to book a table at your Ashiyana cafe.",
+  "Hi Cafe, I would like to book a table at your Green Park cafe.",
 );

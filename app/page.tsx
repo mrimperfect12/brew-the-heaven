@@ -14,9 +14,9 @@ import { bookingWhatsApp, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Best Restaurant in Ashiyana, Lucknow | Brew The Heaven",
+  title: "Best Restaurant in Green Park, Pune | Cafe",
   description:
-    "Brew The Heaven is an all-day restaurant and garden cafe near Khazana Market, Ashiyana, Lucknow. Specialty coffee, North Indian plates, Indo-Chinese wok dishes and eggless desserts. Open daily 11 AM to 11 PM. Call +91 87557 00409.",
+    "Cafe is an all-day restaurant and garden cafe near Fountain Circle, Green Park, Pune. Specialty coffee, North Indian plates, Indo-Chinese wok dishes and eggless desserts. Open daily 11 AM to 11 PM. Call +91 55500 00000.",
   path: "/",
 });
 
@@ -83,20 +83,20 @@ export default function HomePage() {
           <div className="grid items-end gap-12 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <HeroReveal>
-                <p className="eyebrow eyebrow-dark">Cafe &amp; Kitchen · Ashiyana</p>
+                <p className="eyebrow eyebrow-dark">Cafe &amp; Kitchen · Green Park</p>
               </HeroReveal>
 
               <HeroReveal delay={0.1}>
                 <h1 className="mt-6 max-w-3xl font-serif text-[2.9rem] leading-[0.98] text-ivory sm:text-[4rem] lg:text-[4.75rem]">
-                  A garden table in Ashiyana,{" "}
+                  A garden table in Green Park,{" "}
                   <em className="italic text-gold">set for the slow hours.</em>
                 </h1>
               </HeroReveal>
 
               <HeroReveal delay={0.2}>
                 <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-ivory/70 sm:text-base">
-                  Brew The Heaven is the all-day restaurant and garden cafe near
-                  Khazana Market Chauraha. Specialty coffee, North Indian
+                  Cafe is the all-day restaurant and garden cafe near
+                  Fountain Circle. Specialty coffee, North Indian
                   plates, wok-fired Indo-Chinese and eggless bakes, served in a
                   room that feels far from the road.
                 </p>
@@ -153,7 +153,7 @@ export default function HomePage() {
                     href={site.googleReviewsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Read Brew The Heaven reviews on Google"
+                    aria-label="Read Cafe reviews on Google"
                     className="grid h-10 w-10 place-items-center rounded-full border border-gold/50 text-gold transition hover:bg-gold hover:text-espresso"
                   >
                     <span aria-hidden="true">↗</span>
@@ -166,7 +166,7 @@ export default function HomePage() {
           <div className="grid gap-4 border-t border-white/15 pt-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-ivory/50 sm:grid-cols-3">
             <p>Specialty coffee · North Indian · Indo-Chinese</p>
             <p className="sm:text-center">Vegetarian &amp; eggless options marked</p>
-            <p className="sm:text-right">Near Khazana Market, Sector L</p>
+            <p className="sm:text-right">Near Fountain Circle, Sector 5</p>
           </div>
         </div>
 
@@ -198,8 +198,8 @@ export default function HomePage() {
               sunset.
             </h2>
             <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted">
-              Brew The Heaven opened in Sector L, LDA Colony, with one idea:
-              give Ashiyana a room where the coffee is serious and the pace is
+              Cafe opened in Sector 5, Palm Grove, with one idea:
+              give Green Park a room where the coffee is serious and the pace is
               not. The old house stayed, the garden was planted, and the grain
               store became the library corner.
             </p>
@@ -255,7 +255,7 @@ export default function HomePage() {
                   href={site.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Open Brew The Heaven in Google Maps"
+                  aria-label="Open Cafe in Google Maps"
                   className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gold/60 text-burgundy transition hover:bg-burgundy hover:text-ivory"
                 >
                   <span aria-hidden="true">→</span>
@@ -269,7 +269,7 @@ export default function HomePage() {
       <section aria-labelledby="promise-heading" className="pb-20 lg:pb-24">
         <div className="section-shell">
           <h2 id="promise-heading" className="sr-only">
-            Why Brew The Heaven is a preferred restaurant in Ashiyana, Lucknow
+            Why Cafe is a preferred restaurant in Green Park, Pune
           </h2>
           <div className="grid gap-px overflow-hidden rounded-[1.75rem] border border-espresso/10 bg-espresso/10 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map((item, index) => (
@@ -293,7 +293,7 @@ export default function HomePage() {
 
       <ImageMarquee
         photos={[photos.interior, photos.latte, photos.paneerTikka, photos.garden, photos.brownie, photos.chaiGate, photos.breakfast, photos.library]}
-        label="A look inside Brew The Heaven, Ashiyana"
+        label="A look inside Cafe, Green Park"
       />
 
       <section aria-labelledby="signatures-heading" className="py-20 lg:py-28">
@@ -489,7 +489,7 @@ export default function HomePage() {
                 headingId="picks-heading"
               />
               <p className="mt-8 font-serif text-lg italic text-muted">
-                — The kitchen at Brew The Heaven
+                — The kitchen at Cafe
               </p>
             </Reveal>
 
@@ -645,12 +645,12 @@ export default function HomePage() {
                   id="reviews-heading"
                   className="max-w-lg font-serif text-[1.9rem] leading-tight sm:text-[2.4rem]"
                 >
-                  Read what Ashiyana says before you book.
+                  Read what Green Park says before you book.
                 </h2>
                 <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted">
                   We do not publish rewritten reviews here. Every rating and
                   comment lives on our Google listing, written by guests who
-                  walked in from Sector L, Sector M and Khazana Market.
+                  walked in from Sector 5, Sector 6 and Fountain Circle.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <a
@@ -686,8 +686,8 @@ export default function HomePage() {
                   id="visit-heading"
                   className="mt-4 font-serif text-[2rem] leading-tight sm:text-[2.6rem]"
                 >
-                  Find us in Sector L,{" "}
-                  <em className="italic text-burgundy">one turn from Khazana Market.</em>
+                  Find us in Sector 5,{" "}
+                  <em className="italic text-burgundy">one turn from Fountain Circle.</em>
                 </h2>
                 <address className="mt-6 not-italic text-[15px] leading-relaxed text-muted">
                   {site.addressLines.map((line) => (
@@ -733,7 +733,7 @@ export default function HomePage() {
 
               <div className="overflow-hidden rounded-[1.25rem] border border-white/80">
                 <iframe
-                  title="Google Map showing Brew The Heaven at 263 Plot 1A, LDA Colony Sector L, Ashiyana, Lucknow"
+                  title="Google Map showing Cafe at Shop 4 Sample Plaza, Palm Grove Sector 5, Green Park, Pune"
                   src={site.mapEmbedUrl}
                   width="100%"
                   height="100%"
@@ -802,7 +802,7 @@ export default function HomePage() {
                 id="cta-heading"
                 className="mx-auto mt-5 max-w-2xl font-serif text-[2.1rem] leading-[1.05] text-ivory sm:text-[3rem]"
               >
-                Your table in Ashiyana is{" "}
+                Your table in Green Park is{" "}
                 <em className="italic text-gold">waiting.</em>
               </h2>
               <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ivory/65">

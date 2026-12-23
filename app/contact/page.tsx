@@ -9,31 +9,31 @@ import { bookingWhatsApp, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact & Table Booking | Brew The Heaven, Ashiyana Lucknow",
+  title: "Contact & Table Booking | Cafe, Green Park Pune",
   description:
-    "Book a table at Brew The Heaven, Ashiyana, Lucknow. Call or WhatsApp +91 87557 00409, find our Sector L address near Khazana Market, parking and daily 11 AM to 11 PM hours.",
+    "Book a table at Cafe, Green Park, Pune. Call or WhatsApp +91 55500 00000, find our Sector 5 address near Fountain Circle, parking and daily 11 AM to 11 PM hours.",
   path: "/contact",
 });
 
 const directions = [
   {
-    title: "From Khazana Market",
+    title: "From Fountain Circle",
     detail:
-      "One minute from Khazana Market Chauraha, on the Sector L service lane in LDA Colony.",
+      "One minute from Fountain Circle, on the Sector 5 service lane in Palm Grove.",
   },
   {
     title: "By two-wheeler",
     detail:
-      "Free parking along the cafe front on the LDA Colony service lane.",
+      "Free parking along the cafe front on the Palm Grove service lane.",
   },
   {
     title: "By car",
     detail:
-      "Use the paid four-wheeler lot near Khazana Market, about a one minute walk from the gate.",
+      "Use the paid four-wheeler lot near Fountain Circle, about a one minute walk from the gate.",
   },
   {
     title: "Nearest metro",
-    detail: "Bhootnath Market metro station, about 3 km by auto.",
+    detail: "Green Park metro station, about 3 km by auto.",
   },
 ];
 
@@ -55,8 +55,8 @@ export default function ContactPage() {
               <div>
                 <p className="eyebrow">Reservations</p>
                 <h1 className="mt-6 max-w-3xl font-serif text-[2.6rem] leading-[1.02] sm:text-[3.6rem] lg:text-[4.1rem]">
-                  Book a table at Brew The Heaven,{" "}
-                  <em className="italic text-burgundy">Ashiyana</em>
+                  Book a table at Cafe,{" "}
+                  <em className="italic text-burgundy">Green Park</em>
                 </h1>
               </div>
               <p className="max-w-md text-[15px] leading-relaxed text-muted lg:pb-3">
@@ -92,7 +92,7 @@ export default function ContactPage() {
               <div className="glass-card p-6 sm:p-8">
                 <p className="eyebrow">Visit Us</p>
                 <h2 className="mt-4 font-serif text-[1.8rem] tracking-editorial">
-                  Sector L, LDA Colony
+                  Sector 5, Palm Grove
                 </h2>
                 <address className="mt-4 not-italic text-sm leading-relaxed text-muted">
                   {site.addressLines.map((line) => (
@@ -179,7 +179,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="prose-link mt-4 inline-block text-sm"
                 >
-                  Open Brew The Heaven in Google Maps →
+                  Open Cafe in Google Maps →
                 </a>
               </div>
             </Reveal>
@@ -196,14 +196,14 @@ export default function ContactPage() {
                   id="map-heading"
                   className="font-serif text-[1.7rem] tracking-editorial"
                 >
-                  Find Brew The Heaven
+                  Find Cafe
                 </h2>
                 <p className="text-xs text-muted">
-                  Sector L, LDA Colony, Ashiyana, Lucknow 226012
+                  Sector 5, Palm Grove, Green Park, Pune 411001
                 </p>
               </div>
               <iframe
-                title="Google Map showing Brew The Heaven, 263 Plot 1A, LDA Colony Sector L, Ashiyana, Lucknow"
+                title="Google Map showing Cafe, Shop 4 Sample Plaza, Palm Grove Sector 5, Green Park, Pune"
                 src={site.mapEmbedUrl}
                 width="100%"
                 height="440"

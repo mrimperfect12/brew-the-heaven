@@ -16,15 +16,15 @@ export function SiteFooter() {
             </span>
             <div>
               <p className="font-serif text-[1.6rem] leading-none text-ivory">
-                Brew The Heaven
+                Cafe
               </p>
               <p className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.3em] text-ivory/50">
-                Cafe &amp; Kitchen · Ashiyana
+                Cafe &amp; Kitchen · Green Park
               </p>
             </div>
           </div>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-ivory/60">
-            A garden cafe and all-day kitchen near Khazana Market Chauraha.
+            A garden cafe and all-day kitchen near Fountain Circle.
             Locally roasted coffee, North Indian plates, wok-fired Indo-Chinese
             and eggless bakes, served from eleven to eleven.
           </p>
@@ -104,11 +104,11 @@ export function SiteFooter() {
       <div className="relative border-t border-white/10">
         <div className="section-shell flex flex-col gap-3 py-6 text-[11px] text-ivory/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} Brew The Heaven, Ashiyana, Lucknow. All
+            © {new Date().getFullYear()} Cafe, Green Park, Pune. All
             rights reserved.
           </p>
           <p>
-            Best cafe in Ashiyana · Specialty coffee · North Indian kitchen
+            Best cafe in Green Park · Specialty coffee · North Indian kitchen
           </p>
         </div>
       </div>

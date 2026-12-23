@@ -12,22 +12,22 @@ import { baseUrl, bookingWhatsApp, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Menu & Prices | Restaurant in Ashiyana, Lucknow | Brew The Heaven",
+  title: "Menu & Prices | Restaurant in Green Park, Pune | Cafe",
   description:
-    "See the Brew The Heaven menu: specialty coffee, cold brews, all-day breakfast, chilli paneer, Indo-Chinese plates and eggless desserts in Ashiyana, Lucknow. Veg and eggless tags on every item.",
+    "See the Cafe menu: specialty coffee, cold brews, all-day breakfast, chilli paneer, Indo-Chinese plates and eggless desserts in Green Park, Pune. Veg and eggless tags on every item.",
   path: "/menu",
   image: {
     url: "/images/chilli-paneer-wok-brew-the-heaven-lucknow.webp",
     width: 1184,
     height: 880,
-    alt: "Chilli paneer served at Brew The Heaven, Ashiyana, Lucknow",
+    alt: "Chilli paneer served at Cafe, Green Park, Pune",
   },
 });
 
 const menuSchema = {
   "@context": "https://schema.org",
   "@type": "Menu",
-  name: "Brew The Heaven Menu",
+  name: "Cafe Menu",
   url: `${baseUrl}/menu`,
   inLanguage: "en-IN",
   hasMenuSection: menuCategories.map((category) => ({
@@ -95,8 +95,8 @@ export default function MenuPage() {
           <Reveal>
             <p className="eyebrow eyebrow-dark">Crafted Daily</p>
             <h1 className="mt-6 max-w-4xl font-serif text-[2.6rem] leading-[1.02] text-ivory sm:text-[3.6rem] lg:text-[4.25rem]">
-              The menu at Brew The Heaven,{" "}
-              <em className="italic text-gold">Ashiyana, Lucknow</em>
+              The menu at Cafe,{" "}
+              <em className="italic text-gold">Green Park, Pune</em>
             </h1>
             <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-ivory/65">
               Five sections, one kitchen. Coffee is ground to order, cold brew
@@ -337,7 +337,7 @@ export default function MenuPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: "Menu — Brew The Heaven",
+          name: "Menu — Cafe",
           url: `${baseUrl}/menu`,
           isPartOf: { "@id": `${baseUrl}/#restaurant` },
           about: { "@id": `${baseUrl}/#restaurant` },

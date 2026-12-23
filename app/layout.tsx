@@ -29,11 +29,11 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "Best Restaurant in Ashiyana, Lucknow | Brew The Heaven",
+    default: "Best Restaurant in Green Park, Pune | Cafe",
     template: "%s",
   },
   description:
-    "Brew The Heaven is an all-day cafe and kitchen in Ashiyana, Lucknow serving specialty coffee, North Indian and Indo-Chinese plates and eggless desserts. Open daily 11 AM to 11 PM. Call +91 87557 00409 to reserve.",
+    "Cafe is an all-day cafe and kitchen in Green Park, Pune serving specialty coffee, North Indian and Indo-Chinese plates and eggless desserts. Open daily 11 AM to 11 PM. Call +91 55500 00000 to reserve.",
   applicationName: site.name,
   generator: "Next.js",
   keywords: site.keywords,
@@ -48,16 +48,16 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: baseUrl,
     siteName: site.name,
-    title: "Best Restaurant in Ashiyana, Lucknow | Brew The Heaven",
+    title: "Best Restaurant in Green Park, Pune | Cafe",
     description:
-      "Specialty coffee, North Indian plates, Indo-Chinese wok dishes and eggless bakes in a garden cafe near Khazana Market, Ashiyana. Open daily 11 AM to 11 PM.",
+      "Specialty coffee, North Indian plates, Indo-Chinese wok dishes and eggless bakes in a garden cafe near Fountain Circle, Green Park. Open daily 11 AM to 11 PM.",
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Restaurant in Ashiyana, Lucknow | Brew The Heaven",
+    title: "Best Restaurant in Green Park, Pune | Cafe",
     description:
-      "An all-day cafe and kitchen in Ashiyana, Lucknow. Specialty coffee, North Indian plates and eggless desserts. Open daily 11 AM to 11 PM.",
+      "An all-day cafe and kitchen in Green Park, Pune. Specialty coffee, North Indian plates and eggless desserts. Open daily 11 AM to 11 PM.",
     images: [ogImage.url],
   },
   robots: {
@@ -94,8 +94,12 @@ export default function RootLayout({
     <html
       lang="en-IN"
       className={`${cormorant.variable} ${manrope.variable}`}
+      suppressHydrationWarning
     >
-      <body className="min-h-screen bg-ivory pb-[4.5rem] text-ink antialiased md:pb-0">
+      <body
+        className="min-h-screen bg-ivory pb-[4.5rem] text-ink antialiased md:pb-0"
+        suppressHydrationWarning
+      >
         <AmbientMesh />
         <a
           href="#main"

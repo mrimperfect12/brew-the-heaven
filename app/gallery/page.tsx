@@ -10,15 +10,15 @@ import { baseUrl, bookingWhatsApp, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Gallery | Garden Cafe & Restaurant in Ashiyana, Lucknow",
+  title: "Gallery | Garden Cafe & Restaurant in Green Park, Pune",
   description:
-    "Photos of Brew The Heaven in Ashiyana, Lucknow: the mural room, garden seating, chai gate, signature plates and the reading corner. See the space before you book.",
+    "Photos of Cafe in Green Park, Pune: the mural room, garden seating, chai gate, signature plates and the reading corner. See the space before you book.",
   path: "/gallery",
   image: {
     url: "/images/garden-seating-buddha-cafe-lucknow.webp",
     width: 1080,
     height: 1452,
-    alt: "Garden seating with a Buddha statue at Brew The Heaven, Lucknow",
+    alt: "Garden seating with a Buddha statue at Cafe, Pune",
   },
 });
 
@@ -51,7 +51,7 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      <section aria-label="Photos of Brew The Heaven" className="pb-20">
+      <section aria-label="Photos of Cafe" className="pb-20">
         <div className="section-shell">
           <Reveal delay={0.05}>
             <GalleryGrid photos={galleryPhotos} />
@@ -101,7 +101,7 @@ export default function GalleryPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ImageGallery",
-          name: "Brew The Heaven gallery",
+          name: "Cafe gallery",
           image: galleryPhotos.map((photo) =>
             new URL(photo.src, baseUrl).toString(),
           ),

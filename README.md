@@ -1,6 +1,6 @@
-# Brew The Heaven — Ashiyana, Lucknow
+# Cafe — Green Park, Pune
 
-Marketing site for Brew The Heaven, a specialty cafe at 263, Plot 1A, LDA Colony, Sector L, near Khazana Market Chauraha, Ashiyana, Lucknow 226012.
+Marketing site for Cafe, a specialty cafe at Shop 4, Sample Plaza, 14 Demo Road, Palm Grove, Sector 5, near Fountain Circle, Green Park, Pune 411001.
 
 Built with Next.js (App Router), Tailwind CSS, `next/font` and `framer-motion`. Deploys to Vercel with no extra configuration.
 
@@ -23,7 +23,7 @@ npm run build
 
 | Name | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Base URL for canonical tags, Open Graph, JSON-LD, `sitemap.xml` and `robots.txt`. Defaults to `https://brewtheheaven.in`. |
+| `NEXT_PUBLIC_SITE_URL` | Base URL for canonical tags, Open Graph, JSON-LD, `sitemap.xml` and `robots.txt`. Defaults to `https://cafe.example`. |
 | `WEB3FORMS_ACCESS_KEY` | Web3Forms key for the table booking form. Get a free key at https://web3forms.com. Without it the form shows a call / WhatsApp fallback message. |
 
 Set both in Vercel → Project → Settings → Environment Variables. Set `NEXT_PUBLIC_SITE_URL` to `https://<project>.vercel.app` for the preview launch, and change it once when the custom domain is live. No code change is needed.
